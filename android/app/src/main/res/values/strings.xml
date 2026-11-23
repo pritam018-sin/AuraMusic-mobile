@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AuraMusic</string>
+    <string name="widget_name">AuraMusic Player</string>
+    <string name="widget_description">Aesthetic mini music player with live artwork and playback controls</string>
+</resources>
