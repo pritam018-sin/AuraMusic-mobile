@@ -12,6 +12,7 @@ import '../../services/storage_service.dart';
 import '../player/apple_track_menu.dart';
 import '../widgets/aura_equalizer.dart';
 import '../widgets/aura_image.dart';
+import '../widgets/aura_loader.dart';
 
 enum SearchCategory { songs, albums, artists }
 
@@ -235,11 +236,7 @@ class _SearchViewState extends State<SearchView> {
                   ),
                 ),
                 if (_isLoading)
-                  const SizedBox(
-                    width: 18,
-                    height: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF06B6D4)),
-                  )
+                  const AuraLoader(size: 24, showHalo: true)
                 else if (_controller.text.isNotEmpty)
                   IconButton(
                     icon: const Icon(Icons.close_rounded, size: 18, color: Color(0xFFA1A1AA)),
@@ -283,7 +280,7 @@ class _SearchViewState extends State<SearchView> {
             const Center(
               child: Padding(
                 padding: EdgeInsets.all(48),
-                child: CircularProgressIndicator(color: Color(0xFF06B6D4)),
+                child: AuraLoader(size: 48, label: 'Searching lossless catalog...'),
               ),
             )
           else if (isQueryEmpty)
@@ -299,11 +296,7 @@ class _SearchViewState extends State<SearchView> {
             const Padding(
               padding: EdgeInsets.symmetric(vertical: 20),
               child: Center(
-                child: SizedBox(
-                  width: 24,
-                  height: 24,
-                  child: CircularProgressIndicator(strokeWidth: 2.5, color: Color(0xFF06B6D4)),
-                ),
+                child: AuraLoader(size: 30, showHalo: true),
               ),
             ),
 

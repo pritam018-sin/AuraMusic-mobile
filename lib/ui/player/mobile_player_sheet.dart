@@ -7,6 +7,7 @@ import '../../models/song_model.dart';
 import '../../services/audio_player_service.dart';
 import '../../services/storage_service.dart';
 import '../widgets/aura_image.dart';
+import '../widgets/aura_loader.dart';
 import 'apple_lyrics_view.dart';
 import 'apple_track_menu.dart';
 import 'queue_drawer.dart';
@@ -297,11 +298,7 @@ class _MobilePlayerSheetState extends State<MobilePlayerSheet> {
                                   ),
                                   child: Center(
                                     child: player.isBuffering
-                                        ? const SizedBox(
-                                            width: 28,
-                                            height: 28,
-                                            child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.black),
-                                          )
+                                        ? const AuraLoader(size: 38, showHalo: false, onLightSurface: true)
                                         : Icon(
                                             player.isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
                                             size: 38,

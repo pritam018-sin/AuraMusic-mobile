@@ -12,6 +12,7 @@ import '../../services/storage_service.dart';
 import '../player/apple_track_menu.dart';
 import '../widgets/aura_equalizer.dart';
 import '../widgets/aura_image.dart';
+import '../widgets/aura_loader.dart';
 
 class GenreDetailView extends StatefulWidget {
   final Map<String, dynamic> genre;
@@ -165,7 +166,7 @@ class _GenreDetailViewState extends State<GenreDetailView> {
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: _isLoading
-          ? Center(child: CircularProgressIndicator(color: color))
+          ? const Center(child: AuraLoader(size: 52, label: 'Curating genre...'))
           : CustomScrollView(
               slivers: [
                 // 1. Top App Bar with Refresh

@@ -325,15 +325,10 @@ class MainActivity : FlutterActivity() {
 
         val notification = builder.build()
         if (isPlaying) {
-            AuraPlaybackService.startService(this)
-            val service = AuraPlaybackService.instance
-            if (service != null) {
-                service.startPlaybackForeground(notification)
-            } else {
-                nm.notify(PLAYBACK_NOTIF_ID, notification)
-            }
+            AuraPlaybackService.startService(this, notification)
+            nm.notify(PLAYBACK_NOTIF_ID, notification)
         } else {
-            AuraPlaybackService.instance?.stopPlaybackForeground()
+            AuraPlaybackService.instance?.updateForegroundNotification(notification)
             nm.notify(PLAYBACK_NOTIF_ID, notification)
         }
     }

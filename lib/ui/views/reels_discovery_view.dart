@@ -15,6 +15,7 @@ import '../player/apple_lyrics_view.dart';
 import '../player/apple_track_menu.dart';
 import '../widgets/aura_equalizer.dart';
 import '../widgets/aura_image.dart';
+import '../widgets/aura_loader.dart';
 import '../widgets/aura_toast.dart';
 
 class ReelsDiscoveryView extends StatefulWidget {
@@ -469,16 +470,9 @@ class _ReelsDiscoveryViewState extends State<ReelsDiscoveryView> with TickerProv
       return Scaffold(
         backgroundColor: const Color(0xFF070709),
         body: const Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              CircularProgressIndicator(color: Color(0xFF06B6D4)),
-              SizedBox(height: 16),
-              Text(
-                'Tuning into Aura Reels Feed...',
-                style: TextStyle(color: Colors.white70, fontSize: 13, fontWeight: FontWeight.w600),
-              ),
-            ],
+          child: AuraLoader(
+            size: 56,
+            label: 'Tuning into Aura Reels Feed...',
           ),
         ),
       );
@@ -1249,14 +1243,7 @@ class _ReelsFloatingLyricsViewState extends State<ReelsFloatingLyricsView> {
           key: _viewportKey,
             child: _isLoading
                 ? const Center(
-                    child: SizedBox(
-                      width: 24,
-                      height: 24,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2.2,
-                        color: Color(0xFF06B6D4),
-                      ),
-                    ),
+                    child: AuraLoader(size: 32, showHalo: true),
                   )
                 : _lines.isEmpty
                     ? Center(

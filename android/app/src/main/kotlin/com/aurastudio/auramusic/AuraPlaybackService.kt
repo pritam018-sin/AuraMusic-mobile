@@ -1,6 +1,9 @@
 package com.aurastudio.auramusic
 
 import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
 import android.app.Service
 import android.content.Context
 import android.content.Intent
@@ -13,22 +16,43 @@ import android.os.PowerManager
 class AuraPlaybackService : Service() {
 
     companion object {
+        @Volatile
         var instance: AuraPlaybackService? = null
         const val PLAYBACK_NOTIF_ID = 1001
+        const val NOTIF_CHANNEL_PLAYBACK = "auramusic_playback"
 
-        fun startService(context: Context) {
+        @Volatile
+        var latestNotification: Notification? = null
+
+        fun startService(context: Context, notification: Notification? = null) {
             try {
+                if (notification != null) {
+                    latestNotification = notification
+                }
                 val intent = Intent(context, AuraPlaybackService::class.java)
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                     context.startForegroundService(intent)
                 } else {
                     context.startService(intent)
                 }
+                instance?.let { s ->
+                    if (notification != null) {
+                        s.startPlaybackForeground(notification)
+                    }
+                }
             } catch (_: Exception) {}
         }
 
         fun stopService(context: Context) {
             try {
+                latestNotification = null
+                instance?.releaseLocks()
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                    instance?.stopForeground(STOP_FOREGROUND_REMOVE)
+                } else {
+                    @Suppress("DEPRECATION")
+                    instance?.stopForeground(true)
+                }
                 val intent = Intent(context, AuraPlaybackService::class.java)
                 context.stopService(intent)
             } catch (_: Exception) {}
@@ -42,15 +66,65 @@ class AuraPlaybackService : Service() {
         super.onCreate()
         instance = this
         acquireLocks()
+        // CRITICAL FOR ANDROID 8 - 14:
+        // Service.startForeground() MUST be called immediately in onCreate/onStartCommand
+        // to prevent ForegroundServiceDidNotStartInTimeException!
+        ensureForegroundImmediately()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         instance = this
         acquireLocks()
+        ensureForegroundImmediately()
         return START_STICKY
     }
 
+    private fun ensureNotificationChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            if (nm.getNotificationChannel(NOTIF_CHANNEL_PLAYBACK) == null) {
+                val channel = NotificationChannel(
+                    NOTIF_CHANNEL_PLAYBACK,
+                    "AuraMusic Playback",
+                    NotificationManager.IMPORTANCE_LOW
+                ).apply {
+                    description = "Shows now playing music notification with lockscreen controls"
+                    setShowBadge(false)
+                }
+                nm.createNotificationChannel(channel)
+            }
+        }
+    }
+
+    private fun createFallbackNotification(): Notification {
+        ensureNotificationChannel()
+        val launchIntent = packageManager.getLaunchIntentForPackage(packageName)
+        val pendingIntent = PendingIntent.getActivity(
+            this, 0, launchIntent,
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) PendingIntent.FLAG_IMMUTABLE else 0
+        )
+        val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            Notification.Builder(this, NOTIF_CHANNEL_PLAYBACK)
+        } else {
+            @Suppress("DEPRECATION")
+            Notification.Builder(this)
+        }
+        return builder
+            .setContentTitle("AuraMusic")
+            .setContentText("Lossless Audio Engine Active")
+            .setSmallIcon(R.mipmap.ic_launcher)
+            .setContentIntent(pendingIntent)
+            .setOngoing(true)
+            .build()
+    }
+
+    private fun ensureForegroundImmediately() {
+        val notif = latestNotification ?: createFallbackNotification()
+        startPlaybackForeground(notif)
+    }
+
     fun startPlaybackForeground(notification: Notification) {
+        latestNotification = notification
         try {
             acquireLocks()
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -58,7 +132,16 @@ class AuraPlaybackService : Service() {
             } else {
                 startForeground(PLAYBACK_NOTIF_ID, notification)
             }
-        } catch (_: Exception) {}
+        } catch (e: Exception) {
+            try {
+                startForeground(PLAYBACK_NOTIF_ID, notification)
+            } catch (_: Exception) {}
+        }
+    }
+
+    fun updateForegroundNotification(notification: Notification) {
+        latestNotification = notification
+        startPlaybackForeground(notification)
     }
 
     fun stopPlaybackForeground() {

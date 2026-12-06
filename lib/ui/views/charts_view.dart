@@ -7,6 +7,7 @@ import '../../services/audio_player_service.dart';
 import '../../services/saavn_service.dart';
 import '../player/apple_track_menu.dart';
 import '../widgets/aura_image.dart';
+import '../widgets/aura_loader.dart';
 
 class ChartsView extends StatefulWidget {
   const ChartsView({super.key});
@@ -170,19 +171,9 @@ class _ChartsViewState extends State<ChartsView> {
             const Center(
               child: Padding(
                 padding: EdgeInsets.all(50),
-                child: Column(
-                  children: [
-                    SizedBox(
-                      width: 36,
-                      height: 36,
-                      child: CircularProgressIndicator(strokeWidth: 2.5, color: Color(0xFFF59E0B)),
-                    ),
-                    SizedBox(height: 16),
-                    Text(
-                      'Compiling real-time streams leaderboard...',
-                      style: TextStyle(fontSize: 12, fontFamily: 'monospace', color: Color(0xFFA1A1AA)),
-                    ),
-                  ],
+                child: AuraLoader(
+                  size: 52,
+                  label: 'Compiling real-time streams leaderboard...',
                 ),
               ),
             )

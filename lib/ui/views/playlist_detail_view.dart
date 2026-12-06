@@ -9,6 +9,7 @@ import '../../services/saavn_service.dart';
 import '../player/apple_track_menu.dart';
 import '../widgets/aura_equalizer.dart';
 import '../widgets/aura_image.dart';
+import '../widgets/aura_loader.dart';
 
 class PlaylistDetailView extends StatefulWidget {
   final CuratedPlaylistInfo playlist;
@@ -73,7 +74,7 @@ class _PlaylistDetailViewState extends State<PlaylistDetailView> {
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator(color: Color(0xFF06B6D4)))
+          ? const Center(child: AuraLoader(size: 52, label: 'Loading playlist...'))
           : CustomScrollView(
               slivers: [
                 // Top App Bar

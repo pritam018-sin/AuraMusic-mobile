@@ -1,7 +1,6 @@
 // Copyright (C) 2026 AuraStudio Corporation • Pritam
 // AuraMusic - Classic Apple Music / Spotify Minimalist Brand Intro
 
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'aura_equalizer.dart';
 
@@ -14,7 +13,8 @@ class AuraSplashScreen extends StatefulWidget {
   State<AuraSplashScreen> createState() => _AuraSplashScreenState();
 }
 
-class _AuraSplashScreenState extends State<AuraSplashScreen> with TickerProviderStateMixin {
+class _AuraSplashScreenState extends State<AuraSplashScreen>
+    with TickerProviderStateMixin {
   late final AnimationController _pulseController;
   late final AnimationController _exitController;
 
@@ -26,7 +26,7 @@ class _AuraSplashScreenState extends State<AuraSplashScreen> with TickerProvider
   void initState() {
     super.initState();
 
-    // Subtle ambient breathing glow
+    // Subtle ambient breathing glow for app opening full 3D logo
     _pulseController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1200),
@@ -36,7 +36,7 @@ class _AuraSplashScreenState extends State<AuraSplashScreen> with TickerProvider
       CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
     );
 
-    // Classic subtle dissolve exit (minimalist Apple Music / Spotify style)
+    // Classic subtle dissolve exit
     _exitController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 400),
@@ -56,7 +56,6 @@ class _AuraSplashScreenState extends State<AuraSplashScreen> with TickerProvider
       }
     });
 
-    // Start graceful dissolve after calm intro
     Future.delayed(const Duration(milliseconds: 1100), () {
       if (mounted) {
         _exitController.forward();
@@ -86,14 +85,14 @@ class _AuraSplashScreenState extends State<AuraSplashScreen> with TickerProvider
                 // Soft Ambient Aura Vignette
                 Center(
                   child: Container(
-                    width: 200 * _glowAnimation.value,
-                    height: 200 * _glowAnimation.value,
+                    width: 220 * _glowAnimation.value,
+                    height: 220 * _glowAnimation.value,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       gradient: RadialGradient(
                         colors: [
-                          const Color(0xFF06B6D4).withOpacity(0.22),
-                          const Color(0xFF3B82F6).withOpacity(0.08),
+                          const Color(0xFF00E5FF).withValues(alpha: 0.22),
+                          const Color(0xFFA855F7).withValues(alpha: 0.10),
                           Colors.transparent,
                         ],
                       ),
@@ -101,33 +100,24 @@ class _AuraSplashScreenState extends State<AuraSplashScreen> with TickerProvider
                   ),
                 ),
 
-                // Classic Minimal Emblem & Brand Name
+                // App Opening Emblem: Full Transparent 3D Mobius Logo & Brand Name
                 Center(
                   child: Transform.scale(
                     scale: _scaleAnimation.value,
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Container(
-                          width: 72,
-                          height: 72,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(18),
-                            boxShadow: [
-                              BoxShadow(
-                                color: const Color(0xFF06B6D4).withOpacity(0.3 * _glowAnimation.value),
-                                blurRadius: 20,
-                                spreadRadius: 1,
-                              ),
-                            ],
-                          ),
-                          clipBehavior: Clip.antiAlias,
+                        Transform.scale(
+                          scale: 0.96 + 0.06 * (_glowAnimation.value - 0.92) / 0.16,
                           child: Image.asset(
                             'assets/app_icon.png',
-                            fit: BoxFit.cover,
-                            errorBuilder: (_, __, ___) => Container(
-                              color: const Color(0xFF06B6D4),
-                              child: const Icon(Icons.music_note_rounded, size: 36, color: Colors.white),
+                            width: 96,
+                            height: 96,
+                            fit: BoxFit.contain,
+                            errorBuilder: (_, __, ___) => const Icon(
+                              Icons.all_inclusive_rounded,
+                              size: 64,
+                              color: Color(0xFF00E5FF),
                             ),
                           ),
                         ),

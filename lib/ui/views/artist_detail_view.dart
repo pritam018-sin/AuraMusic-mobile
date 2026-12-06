@@ -9,6 +9,7 @@ import '../../services/saavn_service.dart';
 import '../player/apple_track_menu.dart';
 import '../widgets/aura_equalizer.dart';
 import '../widgets/aura_image.dart';
+import '../widgets/aura_loader.dart';
 
 class ArtistDetailView extends StatefulWidget {
   final Artist artist;
@@ -280,7 +281,7 @@ class _ArtistDetailViewState extends State<ArtistDetailView> {
             const Center(
               child: Padding(
                 padding: EdgeInsets.all(40),
-                child: CircularProgressIndicator(color: Color(0xFF22D3EE)),
+                child: AuraLoader(size: 48, label: 'Loading discography...'),
               ),
             )
           else ...[
@@ -336,11 +337,7 @@ class _ArtistDetailViewState extends State<ArtistDetailView> {
                       ),
                     ),
                     if (_isSearchingOnline)
-                      const SizedBox(
-                        width: 12,
-                        height: 12,
-                        child: CircularProgressIndicator(strokeWidth: 1.5, color: Color(0xFF22D3EE)),
-                      )
+                      const AuraLoader(size: 18, showHalo: false)
                     else if (_artistSearchCtrl.text.isNotEmpty)
                       GestureDetector(
                         onTap: () {
@@ -482,11 +479,7 @@ class _ArtistDetailViewState extends State<ArtistDetailView> {
             const Padding(
               padding: EdgeInsets.symmetric(vertical: 24),
               child: Center(
-                child: SizedBox(
-                  width: 24,
-                  height: 24,
-                  child: CircularProgressIndicator(strokeWidth: 2.5, color: Color(0xFF22D3EE)),
-                ),
+                child: AuraLoader(size: 30, showHalo: true),
               ),
             ),
           const SizedBox(height: 40),

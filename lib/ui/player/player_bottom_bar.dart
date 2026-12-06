@@ -8,6 +8,7 @@ import '../../services/audio_player_service.dart';
 import '../../services/storage_service.dart';
 import '../../services/download_service.dart';
 import '../widgets/aura_image.dart';
+import '../widgets/aura_loader.dart';
 
 class PlayerBottomBar extends StatefulWidget {
   final VoidCallback onOpenLyrics;
@@ -370,11 +371,7 @@ class _PlayerBottomBarState extends State<PlayerBottomBar> {
                             ),
                             child: player.isBuffering
                                 ? const Center(
-                                    child: SizedBox(
-                                      width: 16,
-                                      height: 16,
-                                      child: CircularProgressIndicator(strokeWidth: 2, color: Colors.black),
-                                    ),
+                                    child: AuraLoader(size: 24, showHalo: false, onLightSurface: true),
                                   )
                                 : Icon(
                                     player.isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,

@@ -12,6 +12,7 @@ import '../../services/saavn_service.dart';
 import '../player/apple_track_menu.dart';
 import '../widgets/aura_equalizer.dart';
 import '../widgets/aura_image.dart';
+import '../widgets/aura_loader.dart';
 import 'genre_detail_view.dart';
 import 'reels_discovery_view.dart';
 
@@ -422,7 +423,7 @@ class _ExploreViewState extends State<ExploreView> {
             const Center(
               child: Padding(
                 padding: EdgeInsets.all(40),
-                child: CircularProgressIndicator(color: Color(0xFF06B6D4)),
+                child: AuraLoader(size: 48, label: 'Loading chart tracks...'),
               ),
             )
           else if (_chartSongs.isEmpty)
@@ -791,11 +792,7 @@ class _ExploreViewState extends State<ExploreView> {
                       const Padding(
                         padding: EdgeInsets.symmetric(vertical: 24),
                         child: Center(
-                          child: SizedBox(
-                            width: 24,
-                            height: 24,
-                            child: CircularProgressIndicator(strokeWidth: 2.2, color: Color(0xFF06B6D4)),
-                          ),
+                          child: AuraLoader(size: 32, showHalo: true),
                         ),
                       )
                     else if (_eraSongs.isEmpty)

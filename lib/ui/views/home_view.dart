@@ -13,6 +13,7 @@ import '../../services/storage_service.dart';
 import '../player/apple_track_menu.dart';
 import '../widgets/aura_equalizer.dart';
 import '../widgets/aura_image.dart';
+import '../widgets/aura_loader.dart';
 
 class HomeView extends StatefulWidget {
   final ValueChanged<String>? onSearchArtist;
@@ -126,20 +127,9 @@ class _HomeViewState extends State<HomeView> {
   Widget build(BuildContext context) {
     if (_isLoading) {
       return const Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SizedBox(
-              width: 38,
-              height: 38,
-              child: CircularProgressIndicator(strokeWidth: 2.5, color: Color(0xFF22D3EE)),
-            ),
-            SizedBox(height: 16),
-            Text(
-              'Curating your personalized lossless feed...',
-              style: TextStyle(fontSize: 12, fontFamily: 'monospace', color: Color(0xFFA1A1AA)),
-            ),
-          ],
+        child: AuraLoader(
+          size: 56,
+          label: 'Curating your personalized lossless feed...',
         ),
       );
     }
@@ -1117,11 +1107,7 @@ class _CuratedPlaylistCardState extends State<_CuratedPlaylistCard> {
                                 ),
                                 child: widget.isLoading
                                     ? const Center(
-                                        child: SizedBox(
-                                          width: 14,
-                                          height: 14,
-                                          child: CircularProgressIndicator(strokeWidth: 2, color: Colors.black),
-                                        ),
+                                        child: AuraLoader(size: 20, showHalo: false, onLightSurface: true),
                                       )
                                     : Icon(
                                         Icons.play_arrow_rounded,

@@ -10,6 +10,7 @@ import '../../services/saavn_service.dart';
 import '../player/apple_track_menu.dart';
 import '../widgets/aura_equalizer.dart';
 import '../widgets/aura_image.dart';
+import '../widgets/aura_loader.dart';
 
 class AlbumDetailView extends StatefulWidget {
   final Album album;
@@ -109,7 +110,7 @@ class _AlbumDetailViewState extends State<AlbumDetailView> {
                 // Main Scrollable Content
                 Expanded(
                   child: _isLoading
-                      ? const Center(child: CircularProgressIndicator(color: Color(0xFF06B6D4)))
+                      ? const Center(child: AuraLoader(size: 52, label: 'Loading album...'))
                       : ListView(
                           padding: const EdgeInsets.fromLTRB(20, 10, 20, 120),
                           children: [

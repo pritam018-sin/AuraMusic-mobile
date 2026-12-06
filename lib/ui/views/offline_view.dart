@@ -12,6 +12,7 @@ import '../../services/storage_service.dart';
 import '../player/apple_track_menu.dart';
 import '../widgets/aura_equalizer.dart';
 import '../widgets/aura_image.dart';
+import '../widgets/aura_loader.dart';
 import '../widgets/aura_toast.dart';
 
 enum LibrarySubPage { none, downloads, liked, playlists, imported }
@@ -141,7 +142,7 @@ class OfflineViewState extends State<OfflineView> {
   Widget build(BuildContext context) {
     if (_isLoading) {
       return const Center(
-        child: CircularProgressIndicator(color: Color(0xFF06B6D4)),
+        child: AuraLoader(size: 48, label: 'Scanning offline vault...'),
       );
     }
 

@@ -5,6 +5,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import '../../services/audio_player_service.dart';
 import '../widgets/aura_image.dart';
+import '../widgets/aura_loader.dart';
 import 'apple_track_menu.dart';
 
 class MobileMiniPlayer extends StatelessWidget {
@@ -134,11 +135,7 @@ class MobileMiniPlayer extends StatelessWidget {
                             // Play / Pause Button
                             IconButton(
                               icon: player.isBuffering
-                                  ? const SizedBox(
-                                      width: 18,
-                                      height: 18,
-                                      child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
-                                    )
+                                  ? const AuraLoader(size: 24, showHalo: true)
                                   : Icon(
                                       player.isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
                                       color: Colors.white,

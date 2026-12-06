@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../models/station_model.dart';
 import '../../services/audio_player_service.dart';
 import '../../services/saavn_service.dart';
+import '../widgets/aura_loader.dart';
 
 class FunZoneView extends StatefulWidget {
   const FunZoneView({super.key});
@@ -296,12 +297,8 @@ class _LifestyleStationCardState extends State<_LifestyleStationCard> {
                             ],
                           ),
                           child: widget.isLoading
-                              ? Center(
-                                  child: SizedBox(
-                                    width: 16,
-                                    height: 16,
-                                    child: CircularProgressIndicator(strokeWidth: 2, color: widget.isActive ? Colors.white : Colors.black),
-                                  ),
+                              ? const Center(
+                                  child: AuraLoader(size: 22, showHalo: true),
                                 )
                               : Icon(
                                   Icons.play_arrow_rounded,

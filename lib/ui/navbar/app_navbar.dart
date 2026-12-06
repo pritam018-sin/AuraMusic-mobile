@@ -159,44 +159,27 @@ class _AppNavbarState extends State<AppNavbar> with WindowListener, SingleTicker
                     onTap: () => widget.onTabSelected(0), // Go Home
                     child: Row(
                       children: [
-                        // Squircle Brand Gradient Box with Disc3
-                        Container(
-                          width: 32,
-                          height: 32,
-                          decoration: BoxDecoration(
-                            gradient: const LinearGradient(
-                              colors: [Color(0xFFF43F5E), Color(0xFFEC4899), Color(0xFF4F46E5)],
-                              begin: Alignment.bottomLeft,
-                              end: Alignment.topRight,
-                            ),
-                            borderRadius: BorderRadius.circular(10),
-                            boxShadow: [
-                              BoxShadow(
-                                color: const Color(0xFFF43F5E).withOpacity(0.35),
-                                blurRadius: 10,
-                                offset: const Offset(0, 2),
-                              )
-                            ],
-                          ),
-                          child: AnimatedBuilder(
-                            animation: _discRotator,
-                            builder: (context, child) {
-                              return Transform.rotate(
-                                angle: player.isPlaying ? _discRotator.value * 2 * 3.14159265 : 0,
-                                child: child,
-                              );
-                            },
-                            child: Center(
-                              child: Image.asset(
-                                'assets/app_icon.png',
-                                width: 20,
-                                height: 20,
-                                errorBuilder: (_, __, ___) => const Icon(
-                                  Icons.album_rounded,
-                                  color: Colors.white,
-                                  size: 18,
-                                ),
-                              ),
+                        // Floating Transparent 3D Glass Ribbon Logo
+                        AnimatedBuilder(
+                          animation: _discRotator,
+                          builder: (context, child) {
+                            final pulse = player.isPlaying
+                                ? 1.0 + 0.06 * (0.5 - (_discRotator.value - 0.5).abs()) * 2
+                                : 1.0;
+                            return Transform.scale(
+                              scale: pulse,
+                              child: child,
+                            );
+                          },
+                          child: Image.asset(
+                            'assets/app_icon.png',
+                            width: 34,
+                            height: 34,
+                            fit: BoxFit.contain,
+                            errorBuilder: (_, __, ___) => const Icon(
+                              Icons.all_inclusive_rounded,
+                              color: Color(0xFF00E5FF),
+                              size: 26,
                             ),
                           ),
                         ),

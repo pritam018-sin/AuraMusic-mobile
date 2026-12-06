@@ -337,14 +337,11 @@ class _AuraMusicHomeShellState extends State<AuraMusicHomeShell> {
                       padding: const EdgeInsets.fromLTRB(20, 10, 20, 8),
                       child: Row(
                         children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(9),
-                            child: Image.asset(
-                              'assets/app_icon.png',
-                              width: 32,
-                              height: 32,
-                              fit: BoxFit.cover,
-                            ),
+                          Image.asset(
+                            'assets/app_icon.png',
+                            width: 34,
+                            height: 34,
+                            fit: BoxFit.contain,
                           ),
                           const SizedBox(width: 10),
                           const Text(

@@ -9,6 +9,7 @@ import '../../services/audio_player_service.dart';
 import '../../services/saavn_service.dart';
 import '../../theme/app_theme.dart';
 import '../widgets/aura_image.dart';
+import '../widgets/aura_loader.dart';
 
 class FullscreenPlayer extends StatefulWidget {
   final VoidCallback onClose;
@@ -429,18 +430,7 @@ class _FullscreenPlayerState extends State<FullscreenPlayer> {
   Widget _buildLyricsView() {
     if (_isLoadingLyrics) {
       return const Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SizedBox(
-              width: 32,
-              height: 32,
-              child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF22D3EE)),
-            ),
-            SizedBox(height: 14),
-            Text('Fetching synced lyrics...', style: TextStyle(color: Color(0xFFA1A1AA), fontSize: 12)),
-          ],
-        ),
+        child: AuraLoader(size: 52, label: 'Fetching synced lyrics...'),
       );
     }
 

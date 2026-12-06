@@ -8,6 +8,7 @@ import '../../models/song_model.dart';
 import '../../services/audio_player_service.dart';
 import '../../services/saavn_service.dart';
 import '../widgets/aura_image.dart';
+import '../widgets/aura_loader.dart';
 
 class AppleLyricsView extends StatefulWidget {
   final Song song;
@@ -243,7 +244,7 @@ class _AppleLyricsViewState extends State<AppleLyricsView> {
                   Expanded(
                     child: _isLoading
                         ? const Center(
-                            child: CircularProgressIndicator(color: Color(0xFF06B6D4)),
+                            child: AuraLoader(size: 48, label: 'Syncing lyrics...'),
                           )
                         : _lines.isEmpty
                             ? Center(

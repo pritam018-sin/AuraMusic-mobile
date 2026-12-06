@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 import '../../models/artist_model.dart';
 import '../../services/saavn_service.dart';
+import '../widgets/aura_loader.dart';
 
 class AllArtistsView extends StatefulWidget {
   final ValueChanged<Artist> onSelectArtist;
@@ -275,7 +276,7 @@ class _AllArtistsViewState extends State<AllArtistsView> {
             const Center(
               child: Padding(
                 padding: EdgeInsets.all(40),
-                child: CircularProgressIndicator(color: Color(0xFF22D3EE)),
+                child: AuraLoader(size: 48, label: 'Loading artists...'),
               ),
             )
           else ...[
@@ -303,11 +304,7 @@ class _AllArtistsViewState extends State<AllArtistsView> {
             const Padding(
               padding: EdgeInsets.symmetric(vertical: 24),
               child: Center(
-                child: SizedBox(
-                  width: 24,
-                  height: 24,
-                  child: CircularProgressIndicator(strokeWidth: 2.5, color: Color(0xFF22D3EE)),
-                ),
+                child: AuraLoader(size: 30, showHalo: true),
               ),
             ),
           const SizedBox(height: 40),

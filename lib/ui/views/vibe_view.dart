@@ -8,6 +8,7 @@ import '../../services/audio_player_service.dart';
 import '../../services/saavn_service.dart';
 import '../player/apple_track_menu.dart';
 import '../widgets/aura_image.dart';
+import '../widgets/aura_loader.dart';
 
 class VibeView extends StatefulWidget {
   const VibeView({super.key});
@@ -225,7 +226,7 @@ class _VibeViewState extends State<VibeView> {
                         elevation: 4,
                       ),
                       icon: _isLoading
-                          ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.black))
+                          ? const AuraLoader(size: 20, showHalo: false)
                           : const Icon(Icons.play_arrow_rounded, size: 20),
                       label: const Text(
                         'Play Session',
@@ -255,13 +256,7 @@ class _VibeViewState extends State<VibeView> {
             const Center(
               child: Padding(
                 padding: EdgeInsets.all(40),
-                child: Column(
-                  children: [
-                    CircularProgressIndicator(color: Color(0xFF22D3EE)),
-                    SizedBox(height: 14),
-                    Text('Loading tracks...', style: TextStyle(fontSize: 12, fontFamily: 'monospace', color: Color(0xFFA1A1AA))),
-                  ],
-                ),
+                child: AuraLoader(size: 48, label: 'Loading tracks...'),
               ),
             )
           else if (_results.isNotEmpty) ...[
@@ -719,12 +714,8 @@ class _LifestyleStationCardState extends State<_LifestyleStationCard> {
                             ],
                           ),
                           child: widget.isLoading
-                              ? Center(
-                                  child: SizedBox(
-                                    width: 16,
-                                    height: 16,
-                                    child: CircularProgressIndicator(strokeWidth: 2, color: widget.isActive ? Colors.white : Colors.black),
-                                  ),
+                              ? const Center(
+                                  child: AuraLoader(size: 22, showHalo: true),
                                 )
                               : Icon(
                                   Icons.play_arrow_rounded,
